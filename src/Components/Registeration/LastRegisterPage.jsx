@@ -1,68 +1,74 @@
 import React, { useState } from "react";
 import registeStyle from "./register.module.css";
 import { Link, useNavigate } from "react-router-dom";
-import { IoIosCheckmarkCircle } from "react-icons/io";
+import { IoIosCheckmarkCircle, IoIosSend } from "react-icons/io";
 import { IoMdArrowBack } from "react-icons/io";
-import { IoIosSend } from "react-icons/io";
 
 const LastRegisterPage = () => {
   const navigate = useNavigate();
 
-  const [step, setStep] = useState(1); // 1 => enter phone, 2 => verify code
-  const [phone, setPhone] = useState("");
-  const [code, setCode] = useState(["", "", "", "", "", ""]);
+  const [step, setStep] = useState(1); // 👈 1 = phone input, 2 = OTP input
+  const [registeration, setRegistration] = useState({
+    phone: "",
+    otp: "",
+  });
   const [error, setError] = useState("");
 
-  const handlePhoneSubmit = (e) => {
-    e.preventDefault();
-
-    if (!phone.trim()) {
-      setError("Please enter your phone number.");
-      return;
-    }
-
-    if (phone.length < 11) {
-      setError("Please enter a valid phone number.");
-      return;
-    }
-
-    setError("");
-    // simulate sending verification code
-    console.log("Verification code sent to:", phone);
-    setStep(2);
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setRegistration((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
-  const handleCodeChange = (value, index) => {
-    if (/^[0-9]?$/.test(value)) {
-      const newCode = [...code];
-      newCode[index] = value;
-      setCode(newCode);
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-      if (value && index < 5) {
-        const nextInput = document.getElementById(`code-${index + 1}`);
-        if (nextInput) nextInput.focus();
+    if (step === 1) {
+      // تحقق من رقم الهاتف
+      if (!registeration.phone.trim()) {
+        setError("Please enter your phone number.");
+        return;
       }
+      if (registeration.phone.length < 10) {
+        setError("Phone number must be at least 10 digits.");
+        return;
+      }
+
+      setError("");
+      console.log("Phone number:", registeration.phone);
+
+      // 👇 هنا المفروض تبعتي الكود فعلاً عبر API
+      // لكن دلوقتي بس هنغيّر الواجهة:
+      setStep(2);
+    } else if (step === 2) {
+      // تحقق من الكود
+      if (!registeration.otp.trim()) {
+        setError("Please enter the verification code.");
+        return;
+      }
+
+      if (registeration.otp.length !== 6) {
+        setError("Code must be 6 digits.");
+        return;
+      }
+
+      setError("");
+      console.log("Verification code:", registeration.otp);
+
+      // 👇 بعد التحقق، يروح لصفحة النجاح
+      navigate("/success");
     }
   };
 
-  const handleVerificationSubmit = (e) => {
-    e.preventDefault();
-    const verificationCode = code.join("");
-
-    if (verificationCode.length < 6) {
-      setError("Please enter the 6-digit verification code.");
-      return;
-    }
-
-    setError("");
-    console.log("Code verified successfully:", verificationCode);
-    navigate("/success"); // or next step
-  };
+  const isFormValid =
+    (step === 1 && registeration.phone.trim().length >= 10) ||
+    (step === 2 && registeration.otp.trim().length === 6);
 
   return (
     <div className={registeStyle.container}>
       <div className={registeStyle.regsterBox}>
-        {/* Progress bar */}
         <div className={registeStyle.numberOfSteps}>
           <IoIosCheckmarkCircle size={40} color="#00bc7d" />
           <span className={registeStyle.arrowline}></span>
@@ -73,72 +79,52 @@ const LastRegisterPage = () => {
           <span className={registeStyle.active}>4</span>
         </div>
 
-        <h3>Create Account</h3>
+        <form onSubmit={handleSubmit}>
+          <h3>{step === 1 ? "Enter Your Phone Number" : "Verify Your Number"}</h3>
 
-        <Link to={"/countinueregister2"} className={registeStyle.backLink}>
-          <IoMdArrowBack /> Back
-        </Link>
+          <Link to={"/countinueregister2"} className={registeStyle.backLink}>
+            <IoMdArrowBack /> Back
+          </Link>
 
-        {/* STEP 1-> ENTER PHONE */}
-        {step === 1 && (
-          <form onSubmit={handlePhoneSubmit} className={registeStyle.phoneForm}>
-            {error && <p className={registeStyle.error}>{error}</p>}
+          {error && <p className={registeStyle.error}>{error}</p>}
 
-            <label>Mobile Number</label>
-            <input
-              type="text"
-              placeholder="Enter your phone number"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-            />
+          {step === 1 ? (
+            <>
+              <label>Phone Number</label>
+              <input
+                type="text"
+                placeholder="Enter your phone number"
+                name="phone"
+                value={registeration.phone}
+                onChange={handleChange}
+              />
+            </>
+          ) : (
+            <>
+              <p>
+                We sent a verification code to{" "}
+                <strong>{registeration.phone}</strong>
+              </p>
+              <label>Enter Code</label>
+              <input
+                type="text"
+                name="otp"
+                placeholder="Enter 6-digit code"
+                value={registeration.otp}
+                onChange={handleChange}
+                maxLength={6}
+              />
+            </>
+          )}
 
-            <button type="submit" className={registeStyle.nextBtn}>
-              <IoIosSend /> Next
-            </button>
-          </form>
-        )}
-
-        {/* STEP 2: VERIFICATION CODE */}
-        {step === 2 && (
-          <form
-            onSubmit={handleVerificationSubmit}
-            className={registeStyle.verifyForm}
+          <button
+            type="submit"
+            disabled={!isFormValid}
+            className={!isFormValid ? registeStyle.disabledButton : ""}
           >
-            <label>Mobile Number</label>
-            <input type="text" value={phone} disabled />
-
-            <div className={registeStyle.successBox}>
-              <IoIosCheckmarkCircle color="#00bc7d" size={20} />
-              <span>
-                Verification code sent to <strong>{phone}</strong>
-              </span>
-            </div>
-
-            <label>Enter Verification Code</label>
-            <p>Enter the 6-digit code sent to your mobile number</p>
-
-            <div className={registeStyle.codeContainer}>
-              {code.map((digit, index) => (
-                <input
-                  key={index}
-                  type="text"
-                  maxLength="1"
-                  value={digit}
-                  onChange={(e) => handleCodeChange(e.target.value, index)}
-                  className={registeStyle.codeInput}
-                />
-              ))}
-            </div>
-
-            {error && <p className={registeStyle.error}>{error}</p>}
-
-            <button type="submit" className={registeStyle.doneBtn}>
-              Done
-            </button>
-
-            <p className={registeStyle.resend}>Resend Code</p>
-          </form>
-        )}
+            <IoIosSend /> {step === 1 ? "Next" : "Verify Code"}
+          </button>
+        </form>
       </div>
     </div>
   );

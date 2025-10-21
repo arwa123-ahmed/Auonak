@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import registeStyle from "./register.module.css";
 import { Link, useNavigate } from "react-router-dom";
+import register from "./register.module.css";
 
 const MainRegisterationComponent = () => {
   const navigate = useNavigate();
@@ -9,6 +10,11 @@ const MainRegisterationComponent = () => {
     nationality: "",
     nationalId: "",
   });
+  const isFormValid =
+    registeration.fullname.trim() !== "" &&
+    registeration.nationality !== "" &&
+    (registeration.nationality !== "egyptian" ||
+      registeration.nationalId.length === 14);
 
   const [error, setError] = useState(""); // to show the error message
 
@@ -55,7 +61,7 @@ const MainRegisterationComponent = () => {
 
   return (
     <div className={registeStyle.container}>
-      <div className={registeStyle.regsterBox}>
+      <div className={`${registeStyle.regsterBox} ${registeStyle.inAnimation}`}>
         {/* divided the form two pieces one for the number of steps and one for the main form */}
         <div className={registeStyle.numberOfSteps}>
           <span className={registeStyle.active}>1</span>
@@ -66,6 +72,8 @@ const MainRegisterationComponent = () => {
           <span className={registeStyle.arrow}></span>
           <span className={registeStyle.number}>4</span>
         </div>
+
+        
 
         {/* the form */}
         <form
@@ -84,6 +92,7 @@ const MainRegisterationComponent = () => {
             name="fullname"
             value={registeration.fullname}
             onChange={handleChange}
+            className="InputPadding"
           />
 
           <label htmlFor="nationality">Nationality</label>
@@ -113,7 +122,12 @@ const MainRegisterationComponent = () => {
             </>
           )}
 
-          <input type="submit" value="Next" />
+            <input
+            type="submit"
+            value="Next"
+            disabled={!isFormValid}
+            className={!isFormValid ? registeStyle.disabledButton : ""}
+          />
 
           <p>
             Already have an account? <Link to={"login"}>Login</Link>

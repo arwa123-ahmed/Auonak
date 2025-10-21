@@ -38,6 +38,11 @@ const SecondRegisterPage = () => {
     "Somalia",
     "Comoros",
   ];
+  const isFormValid =
+  registeration.country.trim() !== "" &&
+  registeration.region.trim() !== "" &&
+  registeration.street.trim() !== "";
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -126,7 +131,12 @@ const SecondRegisterPage = () => {
             onChange={handleChange}
           />
 
-          <input type="submit" value="Next" />
+          <input
+            type="submit"
+            value="Next"
+            disabled={!isFormValid}
+            className={!isFormValid ? registeStyle.disabledButton : ""}
+          />
         </form>
       </div>
     </div>

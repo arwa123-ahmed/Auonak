@@ -1,3 +1,8 @@
+body {
+  font-family: "Almarai", sans-serif;
+}
+
+
 /* main div */
 .container {
   width: 100%;
@@ -8,8 +13,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #57636d;
+
 }
+
 /* div that contain the form and steps */
 .container .regsterBox {
   padding: 25px 50px;
@@ -20,46 +26,71 @@
   align-items: center;
   flex-direction: column;
   gap: 20px;
+  
 }
+.inAnimation{
+animation: fadeIn 1.2s ease-in-out;
+}
+
 /* style of steps */
 .container .regsterBox .numberOfSteps {
   display: flex;
   justify-content: flex-start;
   align-items: center;
 }
+
 .container .regsterBox .numberOfSteps .number,
 .container .regsterBox .numberOfSteps .active {
   padding: 15px;
   background-color: #e2e8f0;
+  height: 40px;
+  width: 40px;
   border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+
 }
+
 .container .regsterBox .numberOfSteps .active {
   background-color: #00bc7d;
   box-shadow: 0 0 3px 7px #b9f5d8;
+  font-weight: bold;
+  color: white;
+  height: 50px;
+  width: 50px;
+  animation: pulse 1.5s infinite;
 }
+
 .container .regsterBox .numberOfSteps .number svg {
   width: 100%;
   height: 100%;
 }
+
 .container .regsterBox .numberOfSteps .arrow {
   height: 3px;
   width: 30px;
   background-color: #e2e8f0;
 }
+
 .container .regsterBox .numberOfSteps .arrowline {
   height: 3px;
   width: 30px;
   background-color: #00bc7d;
 }
+
 /* style for form */
 .container .regsterBox form {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
+
 .container .regsterBox form h3 {
   text-align: center;
 }
+
 .container .regsterBox form input,
 select {
   width: 450px;
@@ -67,28 +98,45 @@ select {
   border-radius: 5px;
   border: 1px solid #a1f2d1;
   outline: none;
+  padding: 0 10px;
 }
+input:focus, select:focus {
+  outline: none;
+  border: 2px solid #00b37d;
+  box-shadow: 0 0 8px rgba(0, 179, 125, 0.4);
+  transition: 0.2s ease;
+}
+
 
 .container .regsterBox form input[type="submit"] {
   height: 35px;
   background: linear-gradient(to right, #7cd8b7, #00bc80, #00bb9f);
   color: white;
   border: none;
-
-  /* transition: 0.8s; */
+  transition: all 0.3s ease;
 }
+/* sumbit button animation */
+input[type="submit"]:hover:not(:disabled) {
+  background-color: #00b37d;
+  transform: scale(1.05);
+  box-shadow: 0px 4px 10px rgba(0, 179, 125, 0.3);
+}
+
 button {
   height: 35px;
   border: none;
   border-radius: 7px;
   background: linear-gradient(to right, #7cd8b7, #70d6b5, #00bb9f);
 }
+
 .container .regsterBox form input[type="submit"]:hover {
   background: #1e976e;
 }
+
 option[disabled] {
   display: none;
 }
+
 .container .regsterBox form p {
   text-align: center;
   font-size: 17px;
@@ -97,11 +145,17 @@ option[disabled] {
 .container .regsterBox form p a {
   color: #00bc7d;
 }
+
 .error {
-  color: red;
+  color: rgb(248, 59, 59);
 }
+
 label {
   color: #465469;
+}
+.disabledButton {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 /* media for mobile */
@@ -119,6 +173,7 @@ label {
   .container .regsterBox form select {
     width: 100%;
     height: 35px;
+    
   }
 
   .container .regsterBox form h3 {
@@ -136,7 +191,8 @@ label {
   }
 
   .container .regsterBox .numberOfSteps .arrow {
-    display: none; /* make some free space in display remove arrow*/
+    display: none;
+    /* make some free space in display remove arrow*/
   }
 }
 
@@ -160,109 +216,35 @@ label {
     width: 20px;
   }
 }
+
 /* back href style */
-.backLink {
+.container .regsterBox form .backLink {
   display: flex;
   justify-content: flex-start;
   align-items: center;
   gap: 5px;
   color: #707f8d;
 }
-/* Form Container for verification */
-.regsterBox form.verifyForm {
-  width: 100%;
-  max-width: 380px;
-  background-color: #f0f8ed;
-  border-radius: 10px;
-  padding: 30px 25px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
 
-.regsterBox form.verifyForm label {
-  width: 100%;
-  text-align: left;
-  font-weight: 600;
-  color: #465469;
-  font-size: 15px;
+/* animations  */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-
-.regsterBox form.verifyForm input[disabled] {
-  width: 100%;
-  height: 38px;
-  border-radius: 6px;
-  border: 1px solid #a1f2d1;
-  background-color: #eaf6f1;
-  color: #465469;
-  text-align: center;
-}
-
-.regsterBox form.verifyForm .successBox {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #00bc7d;
-  background-color: #e9fdf5;
-  border: 1px solid #baf3dc;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 14px;
-}
-
-.regsterBox form.verifyForm .codeContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.regsterBox form.verifyForm .codeInput {
-  width: 45px;
-  height: 50px;
-  text-align: center;
-  font-size: 20px;
-  border: 2px solid #a1f2d1;
-  border-radius: 8px;
-  outline: none;
-  transition: all 0.2s ease-in-out;
-}
-
-.regsterBox form.verifyForm .codeInput:focus {
-  border-color: #00bc7d;
-  box-shadow: 0 0 6px #b3f5d5;
-}
-
-.regsterBox form.verifyForm .doneBtn {
-  width: 100%;
-  height: 40px;
-  border-radius: 8px;
-  border: none;
-  background: linear-gradient(to right, #7cd8b7, #00bc80, #00bb9f);
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.regsterBox form.verifyForm .doneBtn:hover {
-  background: #00a36e;
-}
-
-.regsterBox form.verifyForm .resend {
-  font-size: 14px;
-  color: #00bc7d;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.regsterBox form.verifyForm .error {
-  color: red;
-  font-size: 13px;
-  text-align: center;
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 179, 125, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 179, 125, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 179, 125, 0);
+  }
 }

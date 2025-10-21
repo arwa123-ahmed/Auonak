@@ -4,6 +4,8 @@ import RegisterComponent from "./Routes/RegisterComponent";
 import SecondRegisterPage from "./Components/Registeration/SecondRegisterPage";
 import ThirdRegisterPage from "./Components/Registeration/ThirdRegisterPage";
 import LastRegisterPage from "./Components/Registeration/LastRegisterPage";
+import "@fontsource/almarai";
+
 
 function App() {
   return (

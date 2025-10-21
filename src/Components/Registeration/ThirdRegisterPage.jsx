@@ -23,6 +23,14 @@ const ThirdRegisterPage = () => {
     }));
   };
 
+  const isFormValid =
+  registeration.email.trim() !== "" &&
+  registeration.password.trim() !== "" &&
+  registeration.confirmPassword.trim() !== "" &&
+  registeration.password === registeration.confirmPassword &&
+  registeration.password.length >= 8;
+
+
   const handleRegisteration = (e) => {
     e.preventDefault();
 
@@ -69,7 +77,7 @@ const ThirdRegisterPage = () => {
         <form onSubmit={handleRegisteration}>
           <h3>Create Account</h3>
 
-          <Link to={"/countinueregister2"} className={registeStyle.backLink}>
+          <Link to={"/countinueregister1"} className={registeStyle.backLink}>
             <IoMdArrowBack /> Back
           </Link>
 
@@ -105,7 +113,13 @@ const ThirdRegisterPage = () => {
             onChange={handleChange}
           />
 
-          <input type="submit" value="Next" />
+           <input
+            type="submit"
+            value="Next"
+            disabled={!isFormValid}
+            className={!isFormValid ? registeStyle.disabledButton : ""}
+          />
+
         </form>
       </div>
     </div>
