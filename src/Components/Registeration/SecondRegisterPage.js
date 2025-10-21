@@ -78,7 +78,7 @@ const SecondRegisterPage = () => {
         </div>
 
         <form onSubmit={handleRegisteration}>
-          <h3>Address Details</h3>
+          <h3>Create Account</h3>
 
           <Link to={"/register"} className={registeStyle.backLink}>
             <IoMdArrowBack /> Back
