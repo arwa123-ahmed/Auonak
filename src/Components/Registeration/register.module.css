@@ -161,10 +161,108 @@ label {
   }
 }
 /* back href style */
-.container .regsterBox form .backLink {
+.backLink {
   display: flex;
   justify-content: flex-start;
   align-items: center;
   gap: 5px;
   color: #707f8d;
+}
+/* Form Container for verification */
+.regsterBox form.verifyForm {
+  width: 100%;
+  max-width: 380px;
+  background-color: #f0f8ed;
+  border-radius: 10px;
+  padding: 30px 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.regsterBox form.verifyForm label {
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+  color: #465469;
+  font-size: 15px;
+}
+
+.regsterBox form.verifyForm input[disabled] {
+  width: 100%;
+  height: 38px;
+  border-radius: 6px;
+  border: 1px solid #a1f2d1;
+  background-color: #eaf6f1;
+  color: #465469;
+  text-align: center;
+}
+
+.regsterBox form.verifyForm .successBox {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #00bc7d;
+  background-color: #e9fdf5;
+  border: 1px solid #baf3dc;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.regsterBox form.verifyForm .codeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.regsterBox form.verifyForm .codeInput {
+  width: 45px;
+  height: 50px;
+  text-align: center;
+  font-size: 20px;
+  border: 2px solid #a1f2d1;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.regsterBox form.verifyForm .codeInput:focus {
+  border-color: #00bc7d;
+  box-shadow: 0 0 6px #b3f5d5;
+}
+
+.regsterBox form.verifyForm .doneBtn {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(to right, #7cd8b7, #00bc80, #00bb9f);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.regsterBox form.verifyForm .doneBtn:hover {
+  background: #00a36e;
+}
+
+.regsterBox form.verifyForm .resend {
+  font-size: 14px;
+  color: #00bc7d;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.regsterBox form.verifyForm .error {
+  color: red;
+  font-size: 13px;
+  text-align: center;
 }
