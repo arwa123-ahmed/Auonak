@@ -7,6 +7,7 @@ function App() {
   return (
     <div>
       <Routes>
+        <Route path="*" element={<RegisterComponent />} />
         <Route path="/register" element={<RegisterComponent />} />
         <Route path="/countinueregister1" element={<SecondRegisterPage />} />
       </Routes>
