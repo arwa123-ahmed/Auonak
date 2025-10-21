@@ -1,0 +1,84 @@
+/* main div */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-image: url(../../images/bg.jpg);
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* div that contain the form and steps */
+.container .regsterBox {
+  padding: 50px;
+  background-color: #f0f8ed;
+  border-radius: 6px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+/* style of steps */
+.container .regsterBox .numberOfSteps {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.container .regsterBox .numberOfSteps .number,
+.container .regsterBox .numberOfSteps .active {
+  padding: 15px;
+  background-color: #e2e8f0;
+  border-radius: 50%;
+}
+.container .regsterBox .numberOfSteps .active {
+  background-color: #00bc7d;
+  box-shadow: 0 0 3px 7px #b9f5d8;
+}
+.container .regsterBox .numberOfSteps .arrow {
+  height: 3px;
+  width: 30px;
+  background-color: #e2e8f0;
+}
+/* style for form */
+.container .regsterBox form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.container .regsterBox form h3 {
+  text-align: center;
+}
+.container .regsterBox form input,
+select {
+  width: 450px;
+  height: 30px;
+  border-radius: 5px;
+  border: 1px solid #a1f2d1;
+  outline: none;
+}
+
+.container .regsterBox form input[type="submit"] {
+  height: 35px;
+  background: linear-gradient(to right, #7cd8b7, #00bc80, #00bb9f);
+  color: white;
+  /* transition: 0.8s; */
+}
+.container .regsterBox form input[type="submit"]:hover {
+  background: #1e976e;
+}
+option[disabled] {
+  display: none;
+}
+.container .regsterBox form p {
+  text-align: center;
+  font-size: 17px;
+}
+
+.container .regsterBox form p a {
+  color: #00bc7d;
+}
+.error {
+  color: red;
+}
