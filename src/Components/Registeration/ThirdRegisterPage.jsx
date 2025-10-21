@@ -69,7 +69,7 @@ const ThirdRegisterPage = () => {
         <form onSubmit={handleRegisteration}>
           <h3>Create Account</h3>
 
-          <Link to={"/countinueregister1"} className={registeStyle.backLink}>
+          <Link to={"/countinueregister2"} className={registeStyle.backLink}>
             <IoMdArrowBack /> Back
           </Link>
 

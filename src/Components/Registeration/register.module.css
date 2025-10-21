@@ -73,7 +73,15 @@ select {
   height: 35px;
   background: linear-gradient(to right, #7cd8b7, #00bc80, #00bb9f);
   color: white;
+  border: none;
+
   /* transition: 0.8s; */
+}
+button {
+  height: 35px;
+  border: none;
+  border-radius: 7px;
+  background: linear-gradient(to right, #7cd8b7, #70d6b5, #00bb9f);
 }
 .container .regsterBox form input[type="submit"]:hover {
   background: #1e976e;
