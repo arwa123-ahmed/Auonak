@@ -248,3 +248,50 @@ label {
     box-shadow: 0 0 0 0 rgba(0, 179, 125, 0);
   }
 }
+
+
+
+/* loginstye */
+.rememberForget {
+  display: flex;
+  justify-content:center;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.rememberLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.forgetLink {
+  color: #00bc7d;
+  text-decoration: none;
+}
+
+.registerText {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.registerLink {
+  color: #00bc7d;
+  text-decoration: none;
+}
+/* new */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1.2s ease-in-out;
+}
