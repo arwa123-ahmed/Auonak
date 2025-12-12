@@ -2,7 +2,6 @@ body {
   font-family: "Almarai", sans-serif;
 }
 
-
 /* main div */
 .container {
   width: 100%;
@@ -13,7 +12,6 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-
 }
 
 /* div that contain the form and steps */
@@ -26,10 +24,9 @@ body {
   align-items: center;
   flex-direction: column;
   gap: 20px;
-  
 }
-.inAnimation{
-animation: fadeIn 1.2s ease-in-out;
+.inAnimation {
+  animation: fadeIn 1.2s ease-in-out;
 }
 
 /* style of steps */
@@ -49,8 +46,6 @@ animation: fadeIn 1.2s ease-in-out;
   display: flex;
   justify-content: center;
   align-items: center;
-  
-
 }
 
 .container .regsterBox .numberOfSteps .active {
@@ -100,13 +95,13 @@ select {
   outline: none;
   padding: 0 10px;
 }
-input:focus, select:focus {
+input:focus,
+select:focus {
   outline: none;
   border: 2px solid #00b37d;
   box-shadow: 0 0 8px rgba(0, 179, 125, 0.4);
   transition: 0.2s ease;
 }
-
 
 .container .regsterBox form input[type="submit"] {
   height: 35px;
@@ -121,13 +116,21 @@ input[type="submit"]:hover:not(:disabled) {
   transform: scale(1.05);
   box-shadow: 0px 4px 10px rgba(0, 179, 125, 0.3);
 }
-
-button {
+.regsterBox button {
   height: 35px;
   border: none;
   border-radius: 7px;
-  background: linear-gradient(to right, #7cd8b7, #70d6b5, #00bb9f);
 }
+
+/* button {
+  height: 35px;
+  border: none;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+} */
 
 .container .regsterBox form input[type="submit"]:hover {
   background: #1e976e;
@@ -173,7 +176,6 @@ label {
   .container .regsterBox form select {
     width: 100%;
     height: 35px;
-    
   }
 
   .container .regsterBox form h3 {
@@ -249,12 +251,10 @@ label {
   }
 }
 
-
-
 /* loginstye */
 .rememberForget {
   display: flex;
-  justify-content:center;
+  justify-content: center;
   align-items: center;
   font-size: 14px;
   margin-bottom: 15px;

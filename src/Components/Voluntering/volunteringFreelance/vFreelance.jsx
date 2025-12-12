@@ -1,14 +1,13 @@
 import React, { useState } from 'react'
-// navbar
-import MainNavBar from '../../navbar/MainNavBar'
+
 // swipper
 import CustomSwiper from '../ReusableSwipper/Reusableswipper';
 // search
-import SearchBar from './SearchBar';
+import SearchBarVf from '../volunteringOffline/SearchBarVO';
 // cards
-import Card from './cards/cards';
+import CardsVf from './cardsVf/cardsVf';
 //service card
-import ServiceCard from './ServiceCard';
+import ServiceCardVf from './ServiceCardVf';
 
 // icons
 // import { FaBolt, FaShieldAlt, FaHeart } from "react-icons/fa";
@@ -31,6 +30,8 @@ import vf5 from '../../../images/vF5.png';
 import vf6 from '../../../images/vF6.png';
 import vf7 from '../../../images/vF7.png';
 import vf8 from '../../../images/vF8.png';
+import rate from '../../../images/Cfreelancer/cf7.png';
+
 
 
 
@@ -41,11 +42,11 @@ import vf8 from '../../../images/vF8.png';
 const VFreelance = () => {
   const navigate = useNavigate();
   return (
-    <div>
-      <MainNavBar />
+    <>
+    {/* slider */}
       <div className='relative  Swipper mb-0'>
         <CustomSwiper
-          images={[vf1, vf2, vf3, vf4, vf5, vf6, vf7, vf8]} // img
+          images={[vf1, vf2, vf3, vf4, vf5, vf6, vf7, vf8,rate]} // img
           delay={4000}                      // Duration per slide
           effect="fade"                     // Transition Effect
           showNavigation={false}            // arrows
@@ -53,21 +54,24 @@ const VFreelance = () => {
           margin="60px auto 0px auto"
         />
       </div>
+      {/* search */}
      <div className="relative  flex justify-center mt-10 md:mt-32 lg:mt-40 px-4 sm:px-6 md:px-8">
   <div className="w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl">
-    <SearchBar />
+    <SearchBarVf />
   </div>
 </div>
+      {/* cards */}
  <div>
-  <Card />
+  <CardsVf />
  </div>
+      {/* service cards */}
 <div>
-  <ServiceCard/>
+  <ServiceCardVf/>
 </div>
 
 
 
-    </div>
+    </>
   )
 }
 

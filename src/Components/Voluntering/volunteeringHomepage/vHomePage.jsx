@@ -1,5 +1,4 @@
 import React from 'react'
-import MainNavBar from '../../navbar/MainNavBar'
 import ServiceTypeSection from './ServiceTypeSection'
 import CustomSwiper from '../ReusableSwipper/Reusableswipper';
 
@@ -11,7 +10,7 @@ import vhome3 from '../../../images/vhome3.gif';
 const vHomePage = () => {
     return (
         <>
-            <MainNavBar />
+            
             <div className='"relative z-10 Swipper mb-10'>
                 <CustomSwiper
                     images={[vhome1, vhome2, vhome3]} // img

@@ -1,68 +1,54 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import registeStyle from "./register.module.css";
 import { Link, useNavigate } from "react-router-dom";
-import register from "./register.module.css";
+import {
+  registerationContext,
+  RegistrationProvider,
+} from "../../Provider/RegistrationProvider";
 
 const MainRegisterationComponent = () => {
+  // Access shared registration data and its updater from context
+  const [data, setData] = useContext(registerationContext);
+
+  // Used to navigate to the next registration step
   const navigate = useNavigate();
-  const [registeration, setRegistration] = useState({
-    fullname: "",
-    nationality: "",
-    nationalId: "",
-  });
-  const isFormValid =
-    registeration.fullname.trim() !== "" &&
-    registeration.nationality !== "" &&
-    (registeration.nationality !== "egyptian" ||
-      registeration.nationalId.length === 14);
 
-  const [error, setError] = useState(""); // to show the error message
+  // Local state for storing error messages
+  const [error, setError] = useState("");
 
+  // Validation: fullname must not be empty AND ID image must be uploaded
+  const isFormValid = data.fullname?.trim() !== "" && data.gender;
+
+  // Handle form
   const handleRegisteration = (e) => {
     e.preventDefault();
 
-    // to check the inputs are filled or not
-    if (!registeration.fullname.trim() || !registeration.nationality) {
-      setError("All fields are required");
-      return;
-    }
-    //show input for national id if the user is egyptian
-    if (
-      registeration.nationality === "egyptian" &&
-      (!registeration.nationalId || registeration.nationalId.length !== 14)
-    ) {
-      setError("National ID must be 14 digits.");
+    // If required fields are missing, show error
+    if (!data.fullname?.trim() || !data.gender) {
+      setError("Full name and gender are required");
       return;
     }
 
-    // if fileds are filled
+    // Clear error and go to the next step
     setError("");
-    console.log("User Data:", registeration);
-    //go to second page
     navigate("/countinueregister1");
   };
 
+  // Handle input changes for both text and file inputs
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    //delete national id if the user not egyptian
-    if (name === "nationality" && value !== "egyptian") {
-      setRegistration((prev) => ({
-        ...prev,
-        nationality: value,
-        nationalId: "",
-      }));
-    } else {
-      setRegistration((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-    }
+    const { name, value, files } = e.target;
+
+    // If file input → store the file, else store text value
+    setData((prev) => ({
+      ...prev,
+      [name]: files ? files[0] : value,
+    }));
   };
 
   return (
     <div className={registeStyle.container}>
       <div className={`${registeStyle.regsterBox} ${registeStyle.inAnimation}`}>
-        {/* divided the form two pieces one for the number of steps and one for the main form */}
+        {/* Steps indicator (1 to 4) */}
         <div className={registeStyle.numberOfSteps}>
           <span className={registeStyle.active}>1</span>
           <span className={registeStyle.arrow}></span>
@@ -73,64 +59,53 @@ const MainRegisterationComponent = () => {
           <span className={registeStyle.number}>4</span>
         </div>
 
-        
-
-        {/* the form */}
-        <form
-          method="post"
-          onSubmit={handleRegisteration}
-          action={"/register/2"}
-        >
+        {/* Registration form */}
+        <form method="post" onSubmit={handleRegisteration}>
           <h3>Create Account</h3>
-          {/* appear the error*/}
+
+          {/* Show error message if it exists */}
           {error && <p className={registeStyle.error}>{error}</p>}
 
+          {/* Full name input */}
           <label>Full name</label>
           <input
             type="text"
             placeholder="Enter your full name"
             name="fullname"
-            value={registeration.fullname}
+            value={data.fullname || ""}
             onChange={handleChange}
-            className="InputPadding"
           />
-
-          <label htmlFor="nationality">Nationality</label>
+          {/* select gender */}
+          <label>Gender</label>
           <select
-            id="nationality"
-            name="nationality"
-            value={registeration.nationality}
+            name="gender"
+            value={data.gender || ""}
             onChange={handleChange}
           >
-            <option value="" disabled>
-              Select nationality
-            </option>
-            <option value="egyptian">Egyptian</option>
-            <option value="other">Other</option>
+            <option value="">Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
           </select>
-          {registeration.nationality === "egyptian" && (
-            <>
-              <label htmlFor="nationalId">National ID</label>
-              <input
-                type="text"
-                name="nationalId"
-                placeholder="Enter your 14-digit National ID"
-                maxLength="14"
-                value={registeration.nationalId}
-                onChange={handleChange}
-              />
-            </>
-          )}
 
-            <input
+          {/* Upload ID image */}
+          {/* <label>Upload ID card / Passport image</label>
+          <input
+            type="file"
+            name="idImage"
+            accept="image/*"
+            onChange={handleChange}
+          /> */}
+
+          {/* Next button (disabled until form is valid) */}
+          <input
             type="submit"
             value="Next"
-            disabled={!isFormValid}
             className={!isFormValid ? registeStyle.disabledButton : ""}
           />
 
+          {/* Link to login page */}
           <p>
-            Already have an account? <Link to={"login"}>Login</Link>
+            Already have an account? <Link to={"/login"}>Login</Link>
           </p>
         </form>
       </div>
