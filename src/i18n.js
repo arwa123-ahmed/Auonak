@@ -133,7 +133,8 @@ i18n
           Language:"Language",
           user:"User",
           rate:"Rates",
-          satisfactionRate:"Satisfaction Rate"
+          satisfactionRate:"Satisfaction Rate",
+          howItWorksTitle:"How it works ?"
 
 
 
@@ -269,7 +270,8 @@ team: "فريقنا",
           Language:"اللغة",
           user:"مستخدم",
           rate:"التقيمات",
-          satisfactionRate:"نسبة الرضا"
+          satisfactionRate:"نسبة الرضا",
+          howItWorksTitle:"كيف تعمل ؟"
 
 
 

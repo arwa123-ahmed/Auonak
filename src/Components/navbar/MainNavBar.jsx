@@ -14,6 +14,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faGear, faClock, faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import { useTranslation } from "react-i18next";
 import { t } from "i18next";
+import logo from "../../images/logoA.png";
 
 const navigation = [
   { name: t("home"), href: "/" },
@@ -81,7 +82,7 @@ const MainNavBar = ({ userLevel }) => {
           {/* اللوجو + الروابط */}
           <div className="flex items-center space-x-4">
             <img
-              src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=white"
+              src={logo}
               alt="Logo"
               className="h-8 w-auto hover:scale-105 transition"
             />
